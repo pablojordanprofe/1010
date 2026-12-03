@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -153,6 +153,21 @@ ul.ul{padding-left:1.2rem}ul.ul li{margin-bottom:.3rem}
 /* campos */
 input[type=text],input[type=number],input[type=search],select,textarea{font:400 1rem Newsreader,serif;border:3px solid var(--line);padding:.5rem .6rem;background:#fff;color:var(--ink);border-radius:0;width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--y);outline-offset:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tabs a:focus-visible{outline-color:#fff;outline-offset:-3px}
+/* botones de al menos 44 px de alto, para tocar bien con el dedo en la pizarra y el móvil (01/12/2026) */
+.top{padding:.35rem 1rem}
+.tabs a,.top .back{min-height:44px;display:inline-flex;align-items:center}
+.chip,.go,.prac .done,.enf button,.games button{min-height:44px}
+.chip{display:inline-flex;align-items:center}
+/* aviso de que hay más pestañas: degradado con flecha pulsable en el borde (01/12/2026) */
+.tabwrap{position:relative;flex:1;min-width:0;display:flex}
+.tabwrap .tabs{flex:1}
+.tabarr{position:absolute;top:0;bottom:0;z-index:2;width:3.2rem;border:0;margin:0;padding:0 .35rem;display:none;align-items:center;justify-content:flex-end;background:linear-gradient(to right,rgba(13,13,13,0),var(--ink) 55%);color:#fff;font:700 1.6rem/1 'Space Mono',monospace;cursor:pointer}
+.tabarr.l{left:0;justify-content:flex-start;background:linear-gradient(to left,rgba(13,13,13,0),var(--ink) 55%)}
+.tabarr.r{right:0}
+.tabarr:hover{color:var(--y)}
+.tabwrap.ml .tabarr.l,.tabwrap.mr .tabarr.r{display:flex}
 label.f{display:block;font:700 .72rem 'Space Mono',monospace;text-transform:uppercase;margin-bottom:.6rem}
 label.f>*{margin-top:.25rem}
 
@@ -365,13 +380,13 @@ footer.ft{background:var(--ink);color:#fff;padding:1.4rem 2rem;display:flex;just
 
 <script>
 /* Llavero generado por tools/publicar.py: claves de las unidades abiertas, cifradas con la contraseña */
-const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "fJzWWm7K3byAxOHJ", "ct": "e2hEtytcT2dRFCQDdwRLGxTcZfe6Xw=="}, "units": {"ut1": {"iv": "4IIDQkVxC82AHPH+", "ct": "4aLoAF3wjjAqZGamhDcneJPYV5106frODsKAlJWbWrwNfdQ4VXlrKsho7onRDUnF"}, "ut2": {"iv": "vl2DXHlmNv87wS2f", "ct": "ch35NHoKN+fdstsAMgqOV0VtRYipjMr9STdIqklok0uT7M9rgubGccqCSN/pEy9/"}, "ut4": {"iv": "b4HXNtOciogkP4op", "ct": "fOx9PG533FwYREB1o5VRvDTM+5m5o2EvENFxGrEZ0H5OBeZQRXr19d/MLoo92ZMn"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "7knT5KMXFf1Y2Ezh", "ct": "FhP71kqdUrDHFPQcZNWZm3jNshpN4Q=="}, "units": {"ut1": {"iv": "ojL96h0C4pUl2otA", "ct": "6vcPCHhsnQGWibCFna9KK7VRiTm6kT1oF2GtAYyz8Z7E7zWs2lqqoVMN6raMHD+D"}, "ut2": {"iv": "CU+5H6NYfGS+5sL0", "ct": "Tgd+90ElPBdZFuUu35k5RfHs0PuI2RntdW9dvPweaCB7MkVeOLKQT+klIJOyhVMX"}, "ut4": {"iv": "GIhbTB3XrA27D7ou", "ct": "pAOa6htlF0XtaACGdJ9SsKYM+8lG0K6bzD5GXr0fSn2mUvmM2CVxY2HojXqoTCfc"}, "ut5": {"iv": "hsSis3F0NBc2ttry", "ct": "PzLJr8skoI66yJ9TiYTXV8aO6S+RY62LS2ajjq3uVmDQCjxR82Zpqa++VobnPlE2"}, "ut6": {"iv": "3u4VNqtRhVhyVnmp", "ct": "yyhbTCFyw3L1x/CAbh0QE7vxSycbPsvUY1jtjhZx3YQYDE7BZH5nqDYLmytevPjO"}}}};
+const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "kQkCUeat20onTR33", "ct": "rBpLi9oCdSFj86XGQssTDN++cieEQg=="}, "units": {"ut1": {"iv": "/iPqg6XbLmGkGsmc", "ct": "AHlwrRFaROvNRCLujZtIfAeXbPNBoZmBqmMHPx7imJnwPZ3K1LEakiJ4wy6XxeNl"}, "ut2": {"iv": "PLKTPGVZpCnohCPr", "ct": "lkk2v/wBuQG/lUzvVW2vldI9kevAH2HmGdGdbA72EhuaW5YC6nOm175sNpnh4uRQ"}, "ut3": {"iv": "a96EruF8NWtwa/9y", "ct": "jVoAF+Dg9TGLah3iHc9rb+vEk5gujUMemQpJo5ZYcf1wkHHgXV7EdPMu33D5QfA+"}, "ut4": {"iv": "j5ewOrS3AkDZryIv", "ct": "6bKFYT8c2uQvHu9xKy9jYdECnjkiV/oWzuEkZaYRfTN0Cop/0ZIjR36iisrMAnko"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "x4EaLu/STFlpiIeV", "ct": "66+JEaxAFftCCN5WyPpCnMJ8uZgVqA=="}, "units": {"ut1": {"iv": "MRd76zsPzp6fG2ue", "ct": "wEM5PeevX6Ovzjyd3QW+E38Q4/t9IVZqQMo8OXqAAQ8nU7JfpekQQ5Z6qpsbCaMT"}, "ut2": {"iv": "mN7UJqQXHM3PXFA1", "ct": "GzSv79riaopJGQ5yW2E56IPR750drv+/VBNURIRHGYOIHaHGFUbXKK8EJGGl0zBJ"}, "ut3": {"iv": "dJN0VqoHifSC4WL6", "ct": "ciwAiTCz1D/FD0LJ39VyrD5c2GD46C3/HkTQyk1g6bV8k76qUPNFVXnzIbtMEZtX"}, "ut4": {"iv": "KNxq9pFFa9GT1RWP", "ct": "cTEbCCXs4hTs+Qz0St7ZWowJuEvoDAS1UG0qrU45zhO0TpZNz51561hsv4r0aDqV"}, "ut5": {"iv": "AyYcQZ8e9mByeQTK", "ct": "xPY79s6/7Cy6kEhVP270qUp6iGc0wtDYi7uZF9KH1jrXlBqSXA9cekrh/GgSE3ke"}, "ut6": {"iv": "3aZ5Bqdyrc9bM/tv", "ct": "QzayXZG+FVckZMiErc9qQBYqubENwWmkhSAs6OW3jAxOqGMP2145ROaos/s3uw+D"}}}};
 const LOCAL = KEYRING === 'LOCAL';   /* solo en la vista previa en local */
 
 const UNITS = [
   {id:'ut1', n:'01', t:'El sistema comercial y el entorno', d:'Variables controlables · PESTEL · 5 fuerzas de Porter · El mercado · Instituciones', c:'#ffb37f', k:'#0d0d0d'},
-  {id:'ut2', n:'02', t:'Sistema de información de marketing', d:'El SIM y sus subsistemas · Idoneidad · Investigación comercial y su proceso · Ética', c:'#8fa2ff', k:'#0d0d0d'},
-  {id:'ut3', n:'03', t:'Plan de investigación comercial', d:'Definición del problema · Diseño de la investigación · Presupuesto', c:'#ffe98a', k:'#0d0d0d'},
+  {id:'ut2', n:'02', t:'Sistema de información de marketing', d:'El SIM y sus subsistemas · Idoneidad · Datos, fuentes y herramientas · Del dato al conocimiento útil', c:'#8fa2ff', k:'#0d0d0d'},
+  {id:'ut3', n:'03', t:'El plan de investigación comercial', d:'Problema y propósito · Objetivos e hipótesis · Enfoques · Fuentes · El plan y su presupuesto · Ética', c:'#ffe98a', k:'#0d0d0d'},
   {id:'ut4', n:'04', t:'Información secundaria', d:'Fuentes internas y externas · Buscadores y operadores · Tratamiento y análisis', c:'#7fdcb3', k:'#0d0d0d'},
   {id:'ut5', n:'05', t:'Información primaria', d:'Observación · Técnicas cualitativas · Encuestas y paneles · Cuestionario y escalas · Experimentación', c:'#ffa6d4', k:'#0d0d0d'},
   {id:'ut6', n:'06', t:'El muestreo', d:'Población y muestra · Tipos de muestreo · Tamaño de la muestra · Tabla normal', c:'#f07b84', k:'#0d0d0d'},
