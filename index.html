@@ -250,6 +250,47 @@ footer.ft{background:var(--ink);color:#fff;padding:1.4rem 2rem;display:flex;just
 /* PASTEL (16/11/2026): el color de la unidad, usado como letra (números y letras grandes), lleva contorno negro para leerse sobre el papel */
 .sh .n,.blk .big,.row .k,.games .big,.letters button span,.porter .arrow,.prac .k,.sp button .big,.marr.lit,.verbs b,.codebook button .big,.fstep .big,.gloss b,.mission .mn{-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 
+/* ===== 17/12/2026 · botón Imprimir y modo pizarra (solo profesor) ===== */
+.top .tool{background:none;border:1px solid #555;color:#fff;padding:.3rem .6rem;min-height:44px;font:inherit;cursor:pointer;white-space:nowrap}
+.top .tool:hover,.top .tool.on{background:#fff;color:var(--ink)}
+.top .tool.on{box-shadow:inset 0 -4px 0 var(--u)}
+body.pizarra{font-size:1.2rem}
+body.pizarra .answer{filter:blur(9px);cursor:pointer;transition:filter .3s}
+body.pizarra .answer.ver{filter:none}
+.pz-bar{position:fixed;left:1rem;bottom:1rem;z-index:250;display:none;gap:.5rem;flex-wrap:wrap;align-items:center;background:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--u);padding:.5rem}
+body.pizarra .pz-bar{display:flex}
+.pz-bar button{background:#fff;color:var(--ink);border:0;min-height:48px;padding:.4rem .9rem;font:800 .9rem 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
+.pz-bar button:hover{background:var(--u)}
+.pz-clock{font:900 2rem/1 Archivo;font-stretch:62%;color:#fff;min-width:4.2ch;text-align:center;padding:0 .3rem}
+.pz-clock.fin{color:var(--u);animation:pzb .5s steps(2) 6}
+@keyframes pzb{50%{opacity:0}}
+.pz-ov{position:fixed;inset:0;z-index:400;background:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vh 6vw;text-align:center;overflow:auto}
+.pz-ov.on{display:flex}
+.pz-ov .pz-k{font:700 1rem 'Space Mono',monospace;text-transform:uppercase;background:var(--ink);color:#fff;padding:.2rem .7rem;margin-bottom:1.4rem}
+.pz-ov .pz-q{font:900 clamp(1.8rem,4.2vw,3.4rem)/1.1 Archivo;font-stretch:78%;max-width:26ch;margin-bottom:2rem}
+.pz-ov .pz-name{font:900 clamp(3rem,11vw,9rem)/.9 Archivo;font-stretch:62%;text-transform:uppercase;-webkit-text-stroke:3px var(--ink);color:var(--u);paint-order:stroke fill}
+.pz-ov .pz-os{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem;width:min(70rem,100%)}
+.pz-ov .pz-os button{border:4px solid var(--ink);background:#fff;padding:1rem 1.2rem;font:700 clamp(1.1rem,2vw,1.6rem)/1.3 Newsreader,serif;text-align:left;cursor:pointer;box-shadow:6px 6px 0 var(--ink)}
+.pz-ov .pz-os button.r{background:var(--ok)}.pz-ov .pz-os button.w{background:var(--ko);text-decoration:line-through}
+.pz-ov .pz-act{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;justify-content:center}
+.pz-ov textarea{width:min(36rem,100%);min-height:14rem;font:1.1rem/1.5 Newsreader,serif;border:4px solid var(--ink);padding:.8rem}
+.pz-x{position:absolute;top:1rem;right:1rem}
+
+@media print{
+  @page{margin:1.6cm 1.5cm}
+  html,body{background:#fff!important;font-size:11.5pt}
+  .top,.tabwrap,.tabarr,#prog,.prog,.toast,.pz-bar,.pz-ov,.inst,.games,button.go,.tabs{display:none!important}
+  *,*::before,*::after{box-shadow:none!important;animation:none!important;transition:none!important}
+  .tabc:not(.on){display:none!important}
+  .sh,.blk,.row,.box,table,figure,svg{break-inside:avoid}
+  h1,h2,h3,.sh{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+  .answer{filter:none!important}
+  .print-head{display:block!important;font:700 9pt 'Space Mono',monospace;text-transform:uppercase;border-bottom:2px solid #000;padding-bottom:.3rem;margin-bottom:1rem}
+}
+.print-head{display:none}
+@media (max-width:760px){.top .tool{display:none}}
+
 
 /* ===== PORTADA «acreditación con cinta» (modelo B elegido por Pablo el 16/11/2026; original en prototipos/portada_elegida) ===== */
 #login{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
@@ -388,7 +429,7 @@ footer.ft{background:var(--ink);color:#fff;padding:1.4rem 2rem;display:flex;just
 
 <script>
 /* Llavero generado por tools/publicar.py: claves de las unidades abiertas, cifradas con la contraseña */
-const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "Cs/eCvcwztzXqV+U", "ct": "FEfFmxz9reOql2guVZy2GACbBm1xyQ=="}, "units": {"ut1": {"iv": "eeu7gtbTJdqPwqM4", "ct": "46I/YClBsa7o4ONFwG/CIx29x2GuJyiQfImrBWVefL8eD23PLFG50CniYcVuZVWl"}, "ut2": {"iv": "TdJjNKJjjkzbalWh", "ct": "KItA7FJLulU0DoLZOgRuoCZE2adUmUptjoPctI7z/MQ88msdyXALIeX4isPNH5J0"}, "ut3": {"iv": "OCYq8UQ2Or9R+KC8", "ct": "rtujMK0ALIOW+7TQKWsncdwF7dQqbkIImFlWbZ1zKeBqvIvlAumY6Gfg8GtreDk2"}, "ut4": {"iv": "DgtrrShUm3uGjeA6", "ct": "y9Zc/Ay3wE5LxhyM6IK/Il8EjeM5fdaipyAFMTDZPIgqKkia07sRA0FUhmSCnQvT"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "gMSFgvXzcH0xnCfl", "ct": "DYPibWsy5i5PgHaklfggZxN34sk+Rg=="}, "units": {"ut1": {"iv": "+NDymoJhYfTnTsmQ", "ct": "5wbPclTNNNmtPC0S44RU9T4gMO6oQJBpORM5ghCZWgtRHFNsGZbuCNuXI+6ZNyw4"}, "ut2": {"iv": "nCEMk670riNnkSo6", "ct": "g8Ad6SfGI1yWrRCnNVovwYzR3W+u6SvhsQEdWl6TR1cSMrIL18tNFyklKWg/gz2d"}, "ut3": {"iv": "L22+yDkbTEjw/G5/", "ct": "B4tnRko11j47+bXvpisngE7U9E6XBoKrSZ5WdMUHiUUn6H1BSI+ug5avL7tGi2L8"}, "ut4": {"iv": "gkc+9TElB/srFyBa", "ct": "JXe12y4QqKWt4hlrdE0dpajc4TxR0HmuzcjlaoJHpTcsVdB/y3zDmR9gpYsGyxX1"}, "ut5": {"iv": "U1V/tm9AT9zZM/q7", "ct": "BnD7cSEGLi+lIsUCj9Pg+n6CiChR6bbVdv+FYfjzyQ0SNTUjwJq0aVJqLxT4tUqM"}, "ut6": {"iv": "XDNNbh9Wv1z/LBeH", "ct": "fejIAH3bnR+RLFd5TDB99Q8OsXpHA1tEyPwv5u4uypD6BWq+/DwhFyJyETXoO/4W"}, "ut7": {"iv": "w2IT1DOEHzTO97/2", "ct": "nBX/XLCwfzgusGzcTDYdq4mxxZWl0uK1HkUdJ6wmV9tpjfahePayndn3onR+Mhde"}}}};
+const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "zBq7jCsTKTa0q/BI", "ct": "kSccK/4t4h27nbXMB+IPNde0q//Jgw=="}, "units": {"ut1": {"iv": "QiBzRJBKsIQ9UvI8", "ct": "dwctzMkwRB+PSf2uoCmWkF2mg1Nx8oNJkbRibna3gDCn+MjCIzu7RzeAZIwJ+wux"}, "ut2": {"iv": "0pThs3FDmcQU5bA6", "ct": "mh1w3OBTWHnQztDwbXEQlG7uwmBScxHacoqoU7pAwt2bG+3juw+CAXNr2/EQbHWO"}, "ut3": {"iv": "GTOWutjRQjJeNpfI", "ct": "AKM2OPvJ4PaSp8iylTE7/Q5dccNQHZfr6XXsmZbcTnh/HSUvEzmJr5rkd3rqpOF4"}, "ut4": {"iv": "6HUXtk5hiunLTN7S", "ct": "CrVJThDXuxotOTyJphTTSKTeLRP+zi7JW93Vr5Oga8c83GTUsoKul08yHcfUtdMD"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "3hwo+SFDRbUbUpWl", "ct": "FRfihRfCdJpFHzN1j0xJ4oq2aagzzg=="}, "units": {"ut1": {"iv": "vvtNKOawEGFDv8J0", "ct": "dIo0xRxbRFJFCFe/dCvx8k0nyR+wKeLixfNbUg9hsDJcyIT5EsZaBedrpNe1Q6dX"}, "ut2": {"iv": "7DrvkKtPM8oQmD4i", "ct": "FpN9Eu5kTJkI7U4m7vHbRArd2xWMmhuV4+wnDlDixi6LYeJJUWxHSDy/N/LOFjFb"}, "ut3": {"iv": "CwByu2PUdWIfeQmz", "ct": "yLXA4GVU+99/BBk104EqsNucYaB0ZkBmcKYsBOxuB8oVGTskMVxHnH4NIRymXQI0"}, "ut4": {"iv": "Zwd9R1PUvacmrHGG", "ct": "SrtzbIti4gzlUF/iX4P2na9pFY10S7jJz5l5rlIfHFWYERoCoVmDDDgbgMjWXYQ7"}, "ut5": {"iv": "LETqwKIxFwa+1lMO", "ct": "w8G28+XmNeBy9PSgfpL0woEj72UvrXbEsLCSlPoJ42wGhMWMq7j3pSYW/7otUqDo"}, "ut6": {"iv": "ECMNGlwZ1lXA0Lj7", "ct": "jysDv3ZoGAI44CShJQfOeCAhpIf1SJ0LhUJ+SewlfSOouOAtK1Giygs1Qy+iLJIj"}, "ut7": {"iv": "1oC1evs94/e9ITlc", "ct": "nCGQJdD3jNK9ImyN6rMzbgrugdd2f+s3yTkszbmDTjxZaEb+cmOyYl/L1UAw8Ctx"}}}};
 const LOCAL = KEYRING === 'LOCAL';   /* solo en la vista previa en local */
 
 const UNITS = [
@@ -500,7 +541,9 @@ else if(intento) toast('Para entrar en una unidad primero tienes que acceder con
 <!-- ============ APP INSTALABLE ============ -->
 <style>
 .inst{position:fixed;right:1rem;bottom:1rem;z-index:90;display:none;align-items:center;gap:.5rem;background:var(--ink);color:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 #ffa6d4;padding:.6rem 1rem;font:700 .85rem 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
-.inst.on{display:inline-flex}.inst:hover{background:#fff;color:var(--ink)}
+.inst.on{display:inline-flex}
+@media (max-width:760px){.inst{top:.6rem;bottom:auto;right:.6rem;padding:.35rem .6rem;font-size:.7rem;box-shadow:3px 3px 0 #ffa6d4}.inst-ios{inset:3.4rem .6rem auto auto}}
+@media (max-width:760px){body:has(#app[style*="flex"]) .inst{top:auto;bottom:.8rem}body:has(.inst.on) #login{padding-top:2.6rem}}.inst:hover{background:#fff;color:var(--ink)}
 .inst-ios{position:fixed;inset:auto 1rem 4.6rem auto;z-index:91;max-width:22rem;background:#fffdf5;color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1rem 1.1rem;display:none;font-size:.95rem;line-height:1.45}
 .inst-ios.on{display:block}.inst-ios b{display:block;font:900 1.15rem 'Archivo',sans-serif;margin-bottom:.4rem}
 .offline{display:none;margin-left:.6rem;background:#ffa6d4;color:var(--ink);padding:.05rem .45rem}.offline.on{display:inline}
