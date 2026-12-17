@@ -1,7 +1,7 @@
-/* Proyecto PJP · service worker · versión 20261217-165811
+/* Proyecto PJP · service worker · versión 20261217-175947
    Guarda la portada, las unidades (siguen cifradas) y las tipografías para usar la web sin conexión.
    Páginas: primero la red (para ver siempre lo último) y, si no hay conexión, la copia guardada. */
-const V = 'pjp-20261217-165811', FONTS = 'pjp-fonts';
+const V = 'pjp-20261217-175947', FONTS = 'pjp-fonts';
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "ut1.html", "ut2.html", "ut3.html", "ut4.html", "ut5.html", "ut6.html", "ut7.html"];
 const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap";
 
