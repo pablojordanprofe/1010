@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "Proyecto PJP · Investigación Comercial",
+  "short_name": "Proyecto PJP",
+  "description": "Módulo 1010 Investigación Comercial (CFGS Marketing y Publicidad): teoría, simuladores y ejercicios por unidades.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#fffdf5",
+  "theme_color": "#0d0d0d",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
