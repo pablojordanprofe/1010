@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Proyecto PJP · Investigación Comercial",
-  "short_name": "Proyecto PJP",
-  "description": "Módulo 1010 Investigación Comercial (CFGS Marketing y Publicidad): teoría, simuladores y ejercicios por unidades.",
+  "name": "PJP · Pablo Jordán Profe",
+  "short_name": "PJP",
+  "description": "Los temarios de Pablo Jordán Profe: teoría, simuladores y ejercicios por unidades.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./index.html",
