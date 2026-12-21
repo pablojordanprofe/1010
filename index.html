@@ -303,7 +303,7 @@ body.pizarra .pz-bar{display:flex}
 @media(max-width:760px){.sign .bubble{font-size:.9rem;max-width:none;margin-left:0;flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.sign .bubble{animation:none}}
 .sign b{font:900 1.3rem/1 Archivo;font-stretch:78%;text-transform:uppercase;display:block}
-.sign .hand{transform:rotate(-3deg);margin-left:.6rem;flex-basis:100%}
+.sign .hand{transform:rotate(-3deg);flex-basis:100%;text-align:center}
 .hang{justify-self:center;width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 3.4s ease-out both}
 @keyframes swing{0%{transform:rotate(9deg)}22%{transform:rotate(-6.5deg)}44%{transform:rotate(4deg)}64%{transform:rotate(-2.2deg)}82%{transform:rotate(1deg)}100%{transform:rotate(0)}}
 .strap{width:34px;height:clamp(40px,9vh,90px);background:var(--ink);color:#fff;font:700 .6rem/34px 'Space Mono',monospace;writing-mode:vertical-rl;text-align:center;overflow:hidden;white-space:nowrap;letter-spacing:.12em}
@@ -393,8 +393,9 @@ body.pizarra .pz-bar{display:flex}
 <div id="login">
   <div class="main">
     <div class="pnotes" aria-hidden="true">
-      <span class="pnote" style="transform:rotate(-5deg)">Observar</span>
-      <span class="pnote" style="top:44%;transform:rotate(4deg)">Preguntar</span>
+      <span class="pnote" style="transform:rotate(-4deg)">Observar</span>
+      <span class="pnote" style="transform:rotate(3deg)">Preguntar</span>
+      <span class="pnote" style="top:44%;transform:rotate(4deg)">Analizar</span>
       <span class="pnote" style="top:72%;transform:rotate(-3deg)">Decidir</span>
     </div>
     <div>
@@ -444,7 +445,7 @@ body.pizarra .pz-bar{display:flex}
 
 <script>
 /* Llavero generado por tools/publicar.py: claves de las unidades abiertas, cifradas con la contraseña */
-const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "Jzw4QETWfNcA6sc2", "ct": "/G5ehROSh5XkFyftbVhihQbHUjwlQg=="}, "units": {"ut1": {"iv": "NwGHAZ4Oob1BEPhb", "ct": "NcktFKhsFnv2YmCPMzKn1VsP8QgTHXufO+c1NY2FxgtnNMD9P8qcWXXI3tdfjXHL"}, "ut2": {"iv": "W+uhfroWc9UNkK0d", "ct": "K9myl/sqwrbrHpbni3nQ8lgdSD3ffXx7Wv5IYfA/5GVArJHg3v7qDmw08JsW6fOn"}, "ut3": {"iv": "C+YZFNltwazl4dWI", "ct": "wohqunEfsGr53V8yB1llEeebm0reCftqj2lwtUzWdWfTG2cGtz7tRCnGTVtPiYZ2"}, "ut4": {"iv": "5Jjj6Oh2YBFeawa7", "ct": "SRPYyo89fpH009IJUEIlx27s+K7fxHY1CjwIE2OiJ1kqnGirvKRoWWE4wxN/SYpQ"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "tEzvT90a6HPh7L5y", "ct": "vcXCiCJN5f14+hMiszr7XHva3mGdNA=="}, "units": {"ut1": {"iv": "xBje6AyhTAQjIPuD", "ct": "SYqG81hpTsVqdMVSVA6fabO/r6yBXNAC5VazpMRM0BeB35oRMqR8ZAGAwm+9aoIE"}, "ut2": {"iv": "/lHgdxT1xxqTGwhk", "ct": "WmHeBbSmSQkMEdUYEb6GpE0SBDUwNA3RVdnvG3T5hanw1LA0gxlRLdKEuigwA5fg"}, "ut3": {"iv": "/HIQZs8f23GflrWz", "ct": "75iPdytz8bNh15DOPevGr8eiBuxGIQTsT53EKgho6QVmmk0Kr5uG1Zr+URUe1daU"}, "ut4": {"iv": "eM0jbcCIn1nXA9dg", "ct": "bVDC7N+SYKmzeuI/BN6vKmlaIv6365IArIpNjBZvZ7rXpI4OQmoyKF9WUMdUA2Gh"}, "ut5": {"iv": "3+zLT6m0Ok4CpdRN", "ct": "QWAQIu8eclFIrkjDSUtel5ZywL1EgKbe8K/SupDeEx7AaLIG0NdEM+yeyjCl3Sax"}, "ut6": {"iv": "bXU+tyf5W9Z4tK/v", "ct": "fy36IYunJXOcOllYS1fnawIQjtICZkk3GOMhtzyeutPT3s5jvHLfRJYIUFimzuij"}, "ut7": {"iv": "8gOnBy/3xBVBnp8G", "ct": "DNlYnEskjmEPkUUDoo6Jc+7/nLdsIawhH7puB0oMbLIHLzs6U+DbJm+iNiYv3Meb"}}}};
+const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "yO2xrvw8Zd4fEWTV", "ct": "mF6kcqgYkC4bAhiEv+Ix8k1H6iJXng=="}, "units": {"ut1": {"iv": "Bg+PHlc2u1z4cJMv", "ct": "CZQyJiNsCEZTyydRp0LNkWYOygmfytvArYwusYABmUwvpM1Hyp/6061VsArRLWub"}, "ut2": {"iv": "pJ60vl0nzj7eTCY1", "ct": "rkljjZeyOya3j52tMyoJQFIL/ZU/Iqm9YRlS2CcqarOAGy87Bf3auwEj/2IIATHP"}, "ut3": {"iv": "pG0WG5j9E+BCi3yB", "ct": "FnN1cFcgAFuINY3afsj7mULafxrRT0/aA0rQbgoJS/EfJTi/HdZZD/WxyEl9OcKw"}, "ut4": {"iv": "/cVEQJ8oT8Wiqfvr", "ct": "/FbAyENoI3SUp1rgs475SfTIozK/okTT3xjZhS7Xp7ATK5YwWU+RNxnZWCA6pA3G"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "LlR6K16qDzaxbSw7", "ct": "v9XP63aMaE6nOFiBlZlz5QfAvbW09w=="}, "units": {"ut1": {"iv": "OJH1I0tdHzeOvDs2", "ct": "I65wf2lJ8mmXg25rklZmxb1kpepj1j8wXWLqnLX88rzO+HQbXNk9M0d/K+kV/oX4"}, "ut2": {"iv": "kDiSCAeKYZovTlFR", "ct": "ZinqCNb6kKXjtFIL0Ai8e+fHHYUGqWR+MqXK5VA8w7A1W12ZCtEipt7xrIfRCB1/"}, "ut3": {"iv": "uDrTT4SujJNlH/oa", "ct": "bAqJ965aapnAt8aDU+qqTzfYactHkl9LLlPK54BoQBjgk+loSdL2RoJM0Q8u/Yzb"}, "ut4": {"iv": "4YEmUOPTmviQxuBp", "ct": "oZEdIF5SYfWms9myOFgWxDPr3vCUHGkjn9yS+PUzeh+kGKq8/GKNi/UmGOkZ3L3K"}, "ut5": {"iv": "oVbFiBv9V3kM4xch", "ct": "29RlN8KvZJpLHARByNfT/r4zkcWncq1wr0dKvFRc6mKmmeK/Vvm6K31Pq4Ip0886"}, "ut6": {"iv": "lxQqNAcQk9tLpcI+", "ct": "PSKWfpD75iyKY0Dccn7DKowUiOX8ugBQcqB17BkLkzMGjXM8ZrEUwzBpW3GTyD+n"}, "ut7": {"iv": "R6hc/ep4aYsy7+m7", "ct": "2RnzOr5uhRobTULtiAwalkbsYlUy0fji6EV5XrSlvf/jmNhbmvb71+NygRMH3ulo"}}}};
 const LOCAL = KEYRING === 'LOCAL';   /* solo en la vista previa en local */
 
 const UNITS = [
@@ -469,23 +470,24 @@ const isProfe = () => ss.get('pjp:profe') === '1';
 $('tabs8').innerHTML = UNITS.map(u=>`<div class="tab8" style="background:${u.c};color:${u.k}"><b>${u.n}</b><small>${u.t}</small></div>`).join('');
 const QR='11111110101100000101011101011101101110101111011101011000001011111110101000000000011110110110011011011101010101101100111110110000000111111101010000010110111010111101110101101110101011000001010111111101001';
 $('qr').innerHTML=[...QR.slice(0,121)].map(c=>`<i class="${c==='1'?'':'o'}"></i>`).join('');
-/* «Preguntar» y «Decidir» en el hueco entre el texto y el pase; «Observar» más abajo, a la altura del párrafo. Si no caben, no se ven. */
+/* Pósits: «Observar», «Analizar» y «Decidir» en el hueco entre el texto y el pase; «Preguntar» a la derecha de «Comercial». Si no caben, no se ven. */
 function placeNotes(){
   if($('login').style.display==='none') return;
-  const m=document.querySelector('.main').getBoundingClientRect(), ns=document.querySelectorAll('.pnote');
+  const m=document.querySelector('.main').getBoundingClientRect(), ns=[...document.querySelectorAll('.pnote')];
   const rg=document.createRange(); rg.selectNodeContents(document.querySelector('.main>div:nth-child(2)'));
   const L=Math.max(...[...rg.getClientRects()].map(r=>r.right))-m.left+14;
   const hg=document.querySelector('.hang'), bw=document.querySelector('.badge').offsetWidth;
-  const R=hg.offsetLeft+(hg.offsetWidth-bw)/2-14, room=R-L, shift=[0,6,-4];
-  ns.forEach((n,i)=>{ n.style.visibility='hidden'; if(i===0) return; const w=n.offsetWidth; if(room<w+36) return;
-    n.style.left=Math.round(L+Math.min(room-w-12,Math.max(8,18+shift[i])))+'px'; n.style.visibility='visible'; });
-  const ob=ns[0], pr=ns[1];
-  if(pr.style.visibility==='visible'){
-    const em=document.querySelector('.main h1 em').getBoundingClientRect(), ld=document.querySelector('.main .lead').getBoundingClientRect();
-    const a=em.right-m.left, b=parseFloat(pr.style.left);
-    ob.style.left=Math.round((a+b)/2-ob.offsetWidth/2)+'px'; ob.style.top=Math.round(ld.top-m.top-30)+'px';
-    ob.style.visibility=(b-a>ob.offsetWidth+30)?'visible':'hidden';
-  }
+  const R=hg.offsetLeft+(hg.offsetWidth-bw)/2-14, room=R-L;
+  const h1=document.querySelector('.main h1'), em=h1.querySelector('em').getBoundingClientRect();
+  const rh=document.createRange(); rh.selectNodeContents(h1);
+  const h1R=Math.max(...[...rh.getClientRects()].map(r=>r.right))-m.left;
+  ns.forEach(n=>n.style.visibility='hidden');
+  const [ob,pr,an,de]=ns;
+  [[an,6],[de,-4]].forEach(([n,sh])=>{ const w=n.offsetWidth; if(room<w+36) return;
+    n.style.left=Math.round(L+Math.min(room-w-12,Math.max(8,18+sh)))+'px'; n.style.visibility='visible'; });
+  { const w=ob.offsetWidth; if(room>=w+36){ ob.style.left=Math.round(R-w-60)+'px'; ob.style.top=Math.round(h1.getBoundingClientRect().top-m.top+6)+'px'; ob.style.visibility='visible'; } }
+  { const w=pr.offsetWidth, a=em.right-m.left, x=Math.max(h1R+30,(a+R)/2-w/2);
+    if(x+w<R-10){ pr.style.left=Math.round(x)+'px'; pr.style.top=Math.round(em.top-m.top-14)+'px'; pr.style.visibility='visible'; } }
 }
 addEventListener('load',placeNotes); addEventListener('resize',placeNotes);
 document.querySelector('.hang').addEventListener('animationend',placeNotes);
