@@ -283,6 +283,58 @@ body.pizarra .pz-bar{display:flex}
 }
 @media (max-width:760px){.top .tool{display:none}}
 
+/* ===== 21/12/2026 · repaso: quiz con explicaciones, lo esencial, buscador y simulacro ===== */
+.bdg-n{display:none}
+.acc{margin-top:1rem}
+.top .lupa{display:inline-flex;align-items:center;gap:.45rem}
+.ese{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.ese .box{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.ese .box .chip{margin-top:auto}
+.ese .box .ul{margin-bottom:.8rem}
+.why{border-left:6px solid var(--ok);background:var(--paper2);padding:.5rem .7rem;margin-bottom:.35rem;font-size:.98rem;line-height:1.4}
+.why.ko{border-color:var(--ko)}
+.qz-t{background:none;border:0;border-bottom:2px solid var(--ink);padding:.35rem 0;margin:.2rem 0 .6rem;min-height:36px;text-align:left}
+.qz-r{margin-top:1rem}.qz-r:focus{outline:none}
+.qz p.qz-b{display:flex;flex-wrap:wrap;gap:.8rem}
+.pz-ov .pz-w{max-width:60ch;margin-top:1.4rem;min-height:1.6em;font-size:clamp(1.05rem,1.8vw,1.5rem)}
+.rp{position:fixed;inset:0;z-index:420;background:var(--paper);color:var(--ink);display:none;overflow:auto}
+.rp.on{display:block}
+.rp-h{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.35rem 1rem}
+.rp-x{background:none;border:1px solid #777;color:#fff;min-height:44px;padding:0 .8rem;font:inherit;text-transform:inherit}
+.rp-x:hover{background:#fff;color:var(--ink)}
+.rp-x:focus-visible{outline-color:#fff}
+.rp-b{max-width:860px;margin:0 auto;padding:1.8rem 1.2rem 3rem}
+.rp-b h2{margin-bottom:1rem}.rp-b h3{margin-top:2rem}.rp-b h4{margin:1.4rem 0 .6rem}
+.rp-b .chip{width:auto;text-align:left}
+.rp-b .go,.rp-b .go.w,.rp-b .go.k{width:auto;margin:0;padding:.65rem 1rem}
+.rp-b .go{background:var(--y);color:var(--ink);border:3px solid var(--line)}.rp-b .go.w{background:#fff}.rp-b .go.k{background:var(--ink);color:#fff}
+.rp-go{margin:1.8rem 0 1rem}
+.rp-b .chip.on{background:var(--ink);color:#fff}
+#rp-q{font-size:1.3rem;padding:.8rem;margin:.4rem 0 .7rem}
+.rp-n{margin-bottom:1rem}
+.rp-i{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--line);padding:.8rem 1rem;margin-bottom:.7rem}
+.rp-i:hover{background:var(--paper2)}
+.rp-i b{display:block;font:900 1.25rem/1.1 Archivo;font-stretch:80%;margin:.15rem 0 .3rem}
+.rp-i small{font:400 1rem/1.4 Newsreader,serif}
+.rp-t{display:flex;gap:1.2rem;align-items:flex-start;margin-bottom:1.6rem}
+.rp-k{font:900 2.6rem/1 Archivo;font-stretch:62%;min-width:4.4ch}
+.rp-k.poco{background:var(--ko)}
+.rp-s{display:flex;flex-wrap:wrap;gap:.3rem}
+.rp-s button{min-width:36px;height:36px;border:2px solid var(--line);background:#fff;font:700 .85rem 'Space Mono',monospace}
+.rp-s .si{background:var(--y)}.rp-s .aq{background:var(--ink);color:#fff}
+.rp-q{font:900 clamp(1.4rem,3.4vw,2.1rem)/1.15 Archivo;font-stretch:82%;margin:.4rem 0 1.2rem}
+.rp-o button{display:block;width:100%;text-align:left;border:3px solid var(--line);background:#fff;padding:.8rem 1rem;margin-bottom:.6rem;font:400 1.15rem/1.35 Newsreader,serif}
+.rp-o button:hover{background:var(--paper2)}.rp-o button.sel{background:var(--y)}
+.rp-a{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.rp-nota{display:flex;align-items:center;gap:1.4rem;border:4px solid var(--line);background:var(--y);padding:1.2rem}
+.rp-nota .big{font-size:5rem;margin:0}
+.rp-g>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:.5rem 1rem;align-items:center;border-top:2px solid var(--line);padding:.7rem 0}
+.rp-bar{height:16px;border:2px solid var(--line);background:#fff}.rp-bar i{display:block;height:100%;background:var(--ink)}
+@media(max-width:820px){.ese{grid-template-columns:1fr}.top .lupa{padding:.3rem .8rem}.top .lupa span{display:none}.top{gap:.5rem;padding:.35rem .6rem}
+  .bdg-n{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;border:2px solid var(--ink);background:#fff;padding:.2rem .7rem}
+  .badges:not(.ab) .bdg{display:none}
+  .rp-g>div{grid-template-columns:1fr auto}.rp-g b{grid-column:1/-1}.rp-g .chip{grid-column:1/-1;justify-self:start}}
+
 
 /* ===== PORTADA «acreditación con cinta» (modelo B elegido por Pablo el 16/11/2026; original en prototipos/portada_elegida) ===== */
 #login{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
@@ -371,6 +423,33 @@ body.pizarra .pz-bar{display:flex}
 }
 @media(max-width:520px){.units{grid-template-columns:1fr}.unit{border-right:0!important;min-height:200px}}
 
+/* 21/12/2026 · buscar, simulacro, seguir y progreso */
+.bar .acts{display:flex;gap:.5rem;flex:none}
+.bar button{min-height:40px;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+.seguir{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.5rem}
+.seguir:empty{display:none}
+.borrar{background:none;border:0;border-bottom:1px solid var(--ink);padding:.3rem 0}
+@media(max-width:900px){
+  /* móvil: portada compacta, con la contraseña a la vista sin bajar */
+  .main{gap:1.1rem;padding:1rem 1.1rem 1.4rem;align-content:start}
+  .main h1{font-size:clamp(2.4rem,12vw,5rem);margin:.6rem 0 .7rem}
+  .sign{margin-top:0;gap:.6rem .8rem}
+  .sign .bubble{animation:none}
+  .hang{animation:none;max-width:420px}
+}
+@media(max-width:560px){
+  .bar .lg{display:none}
+  .sign{display:grid;grid-template-columns:auto 1fr;align-items:start}
+  .sign .mewrap{grid-row:1/3}
+  .sign .me{width:88px;height:88px;display:block}
+  .sign b{font-size:1.1rem}
+  .sign .bubble{margin:0;padding:.35rem .55rem;font-size:.85rem;line-height:1.25}
+  .sign .hand{grid-column:1/-1;font-size:1.15rem}
+  .badge .band{padding:1.7rem 1rem .4rem}.badge .band b{font-size:1.7rem}
+  .badge .who{padding:.3rem 1rem}
+  .badge form{padding:.6rem 1rem .4rem}.badge form p{margin-bottom:.4rem}
+}
+
 /* 18/12/2026 · entrada de marca (2 s, una vez por sesión) */
 #intro{position:fixed;inset:0;z-index:9999;background:#0d0d0d;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
 #intro.fuera{opacity:0;pointer-events:none}
@@ -426,7 +505,7 @@ body.pizarra .pz-bar{display:flex}
 
 <!-- ============ TEMARIO ============ -->
 <div id="app">
-  <div class="bar mono"><span>Proyecto PJP · Investigación Comercial</span><button id="logout" class="mono">Salir</button></div>
+  <div class="bar mono"><span>Proyecto PJP<span class="lg"> · Investigación Comercial</span></span><span class="acts"><button id="b-buscar" class="mono" type="button">Buscar</button><button id="b-simu" class="mono" type="button">Simulacro<span class="lg"> de examen</span></button><button id="logout" class="mono">Salir</button></span></div>
   <div class="head">
     <div>
       <span class="tag mono">CFGS Marketing y Publicidad · Módulo 1010 · Pablo Jordán</span>
@@ -435,7 +514,8 @@ body.pizarra .pz-bar{display:flex}
     <div class="info">
       Ocho unidades de trabajo. Las que están en color ya se pueden estudiar; el resto se irá abriendo según avancemos en clase.
       <span class="cnt mono"><b id="n-open">0</b> de 8 unidades abiertas</span>
-      <span class="profe mono" id="profe-bar">Modo profesor · ves también las unidades que tus alumnos aún tienen bloqueadas</span>
+      <div class="seguir" id="seguir"></div>
+      <span class="profe mono" id="profe-bar">Modo profesor · ves todas las unidades</span>
     </div>
   </div>
   <div class="units" id="units"></div>
@@ -444,19 +524,177 @@ body.pizarra .pz-bar{display:flex}
 <div class="toast" id="toast"></div>
 
 <script>
+/* ===== PROYECTO PJP · buscador y simulacro de examen (21/12/2026) =====
+   Se incrusta en el temario y en cada unidad. Solo lee las unidades cuya clave está en esta sesión:
+   las descifra en el propio navegador, así que nada queda sin cifrar en la web. */
+const REPASO=(()=>{
+  const NOM={ut1:'El sistema comercial y el entorno',ut2:'Sistema de información de marketing',ut3:'El plan de investigación comercial',ut4:'Información secundaria',ut5:'Información primaria',ut6:'El muestreo',ut7:'Estadística II',ut8:'Bases de datos'};
+  const clave=id=>{try{return sessionStorage.getItem('pjp:'+id)}catch(e){return null}};
+  const ids=()=>Object.keys(NOM).filter(clave);
+  const bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const coma=n=>n.toFixed(1).replace('.',',');
+  const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+  const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const limpio=s=>s.replace(/\s+/g,' ').replace(/ ([.,:;)])/g,'$1').trim();
+  /* sin acentos y letra a letra, para que las posiciones coincidan con el texto original */
+  const plano=s=>[...s].map(c=>(c.normalize('NFD')[0]||c).toLowerCase()[0]||c).join('');
+
+  /* ---------- leer una unidad ---------- */
+  const mem={};
+  async function leer(id){
+    const r=await fetch(id+'.html'); if(!r.ok) throw new Error('red');
+    let html=await r.text();
+    const m=html.match(/, P = (\{[^;]*\});/);
+    if(m){const P=JSON.parse(m[1]),k=await crypto.subtle.importKey('raw',bin(clave(id)),'AES-GCM',false,['decrypt']);
+      html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bin(P.iv)},k,bin(P.ct)))}
+    const a=html.indexOf('const UT='),b=html.indexOf('/*UT-FIN*/');
+    const U=new Function(html.slice(a,b)+';return UT')();
+    const doc=new DOMParser().parseFromString(html,'text/html'), S=[], tabs={};
+    doc.querySelectorAll('.tabs a').forEach(t=>tabs[t.dataset.tab]=limpio(t.textContent));
+    tabs.esencial='Lo esencial';
+    doc.querySelectorAll('.tabc').forEach(tc=>{const tab=tc.id.slice(4); if(tab==='juegos')return;
+      [...tc.querySelectorAll(':scope>section')].forEach((s,i)=>{
+        s.querySelectorAll('.sh .n,.sh .hand,script,style,svg').forEach(e=>e.remove());
+        s.querySelectorAll('br,p,li,h2,h3,h4,td,th,div,b,small,span,button').forEach(e=>e.append(' '));
+        const h=s.querySelector('h2,h3'), t=h?limpio(h.textContent):tabs[tab]; if(h)h.remove();
+        S.push({id,tab,sec:i,t,x:limpio(s.textContent)})})});
+    const txt=h=>{const d=doc.createElement('div');d.innerHTML=h;return limpio(d.textContent)};
+    (U.mas||[]).forEach(([tab,sec,t,x])=>S.push({id,tab,sec,t,x,p:1}));
+    (U.ese||[]).forEach(([t,,l])=>S.push({id,tab:'esencial',sec:0,t,x:txt(l.join(' '))}));
+    S.forEach(s=>{s.pt=plano(s.t);s.px=plano(s.x);s.tn=tabs[s.tab]||''});
+    return {id,U,S,tabs};
+  }
+  const cargar=id=>mem[id]||(mem[id]=leer(id).catch(e=>{delete mem[id];throw e}));
+  const cargarTodo=async l=>(await Promise.all(l.map(i=>cargar(i).catch(()=>null)))).filter(Boolean);
+
+  /* ---------- ventana ---------- */
+  let caja,antes,alSalir=null;
+  function abrir(titulo,html){
+    if(!caja){caja=document.createElement('div');caja.className='rp';caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');document.body.append(caja);
+      caja.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){e.preventDefault();cerrar()}
+        if(e.key==='Tab'){const f=[...caja.querySelectorAll('button:not(:disabled),a[href],input')];if(!f.length)return;
+          if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}
+          else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}})}
+    if(!caja.classList.contains('on')) antes=document.activeElement;
+    caja.setAttribute('aria-label',titulo);
+    caja.innerHTML=`<div class="rp-h mono"><span>${titulo}</span><button type="button" class="rp-x">Cerrar ✕</button></div><div class="rp-b">${html}</div>`;
+    caja.querySelector('.rp-x').onclick=cerrar;
+    caja.classList.add('on');document.documentElement.style.overflow='hidden';caja.scrollTop=0;
+    return caja.querySelector('.rp-b');
+  }
+  function cerrar(){if(alSalir&&!alSalir())return;alSalir=null;caja.classList.remove('on');document.documentElement.style.overflow='';if(antes&&antes.focus)antes.focus()}
+  function ir(id,tab,sec){
+    if(typeof UT!=='undefined'&&UT.id===id){alSalir=null;cerrar();irA(tab,sec)}
+    else location.href=`${id}.html#${tab}:${sec||0}`;
+  }
+
+  /* ---------- buscador ---------- */
+  function resaltar(x,px,ps){
+    let i=Math.min(...ps.map(p=>px.indexOf(p)).filter(k=>k>=0)); if(!isFinite(i))i=0;
+    const a=Math.max(0,i-60),b=Math.min(x.length,a+190);let r='',k=a;
+    while(k<b){const p=ps.find(p=>px.startsWith(p,k));if(p){r+='<mark>'+esc(x.slice(k,k+p.length))+'</mark>';k+=p.length}else r+=esc(x[k++])}
+    return (a?'…':'')+r+(b<x.length?'…':'');
+  }
+  async function buscador(){
+    const b=abrir('Buscar en el temario','<label class="mono" for="rp-q">Escribe un concepto</label><input type="search" id="rp-q" autocomplete="off" placeholder="PESTEL, conglomerados, CRM…"><p class="mono rp-n" id="rp-n" aria-live="polite">Preparando el buscador…</p><div id="rp-r"></div>');
+    const q=b.querySelector('#rp-q'),n=b.querySelector('#rp-n'),out=b.querySelector('#rp-r');q.focus();
+    const l=ids(),D=await cargarTodo(l);
+    const listo=D.length<l.length?`Se han podido leer ${D.length} de ${l.length} unidades. Comprueba la conexión.`:`Busca en ${D.length===1?'la unidad abierta':'las '+D.length+' unidades que tienes abiertas'}.`;
+    const T=D.flatMap(d=>d.S);
+    const pinta=()=>{
+      const ps=plano(q.value).split(/\s+/).filter(p=>p.length>1);
+      if(!ps.length){n.textContent=listo;out.innerHTML='';return}
+      const ini=(s,p)=>s.startsWith(p)||s.includes(' '+p)||s.includes('('+p);
+      const R=T.map(s=>{let v=0;for(const p of ps){const t=s.pt.includes(p),x=s.px.includes(p);if(!t&&!x)return null;v+=(t?(ini(s.pt,p)?12:6):0)+(x?(ini(s.px,p)?3:1):0)}
+        if(s.p)v+=2;if(s.tab==='esencial')v-=1;return {s,v}}).filter(Boolean).sort((a,b)=>b.v-a.v);
+      const M=R.slice(0,20);
+      n.textContent=R.length?(R.length===1?'1 resultado':R.length+' resultados')+(R.length>20?' · se muestran los 20 primeros':''):'No aparece en las unidades abiertas. Prueba con otra palabra.';
+      out.innerHTML=M.map(({s},i)=>`<button type="button" class="rp-i" data-i="${i}"><span class="mono">UT${s.id.slice(2)} · ${esc(s.tn)}</span><b>${esc(s.t)}</b><small>${resaltar(s.x,s.px,ps)}</small></button>`).join('');
+      out.querySelectorAll('.rp-i').forEach(e=>e.onclick=()=>{const s=M[+e.dataset.i].s;ir(s.id,s.tab,s.sec)});
+    };
+    q.oninput=pinta;q.onkeydown=e=>{if(e.key==='Enter'){const f=out.querySelector('.rp-i');f&&f.click()}};pinta();
+  }
+
+  /* ---------- simulacro de examen ---------- */
+  let X=null,reloj=0;
+  function simulacro(){
+    const U=ids();let sel=new Set(U),N=20;
+    const H=lee('pjp-simulacros',[]),mejor=H.length?Math.max(...H.map(h=>h.nota)):null;
+    const b=abrir('Simulacro de examen',`<h2>Simulacro<br>de examen</h2><p>Preguntas mezcladas de varias unidades, con un minuto por pregunta. Al terminar verás la nota, por qué fallaste cada una y qué unidad te conviene repasar.</p>
+      <h4>Unidades</h4><div class="chips" id="rp-u">${U.map(u=>`<button type="button" class="chip on" aria-pressed="true" data-u="${u}">UT${u.slice(2)} · ${NOM[u]}</button>`).join('')}</div>
+      <h4>Preguntas</h4><div class="chips" id="rp-c">${[10,20,30].map(k=>`<button type="button" class="chip ${k===N?'on':''}" aria-pressed="${k===N}" data-n="${k}">${k} preguntas · ${k} min</button>`).join('')}</div>
+      <p class="rp-go"><button type="button" class="go" id="rp-go">Empezar</button></p><p class="mono" id="rp-m" aria-live="polite">${mejor!==null?`Tu mejor simulacro: ${coma(mejor)} · hechos: ${H.length}`:''}</p>`);
+    const go=b.querySelector('#rp-go'),marca=(e,on)=>{e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)};
+    b.querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{const u=e.dataset.u;sel.has(u)?sel.delete(u):sel.add(u);marca(e,sel.has(u));go.disabled=!sel.size});
+    b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{N=+e.dataset.n;b.querySelectorAll('[data-n]').forEach(x=>marca(x,x===e))});
+    go.disabled=!sel.size;go.focus();
+    go.onclick=async()=>{go.disabled=true;go.textContent='Preparando…';
+      const D=await cargarTodo([...sel].sort());
+      if(D.length<sel.size){go.disabled=false;go.textContent='Empezar';b.querySelector('#rp-m').textContent='No se han podido leer todas las unidades. Comprueba la conexión e inténtalo de nuevo.';return}
+      /* el mismo número de preguntas de cada unidad, hasta donde se pueda */
+      const mont=mez(D).map(d=>mez(d.U.quiz.map((q,i)=>({d,q,w:(d.U.why||[])[i],ord:mez(q.o.map((_,k)=>k)),sel:null})))),P=[];
+      while(P.length<N&&mont.some(m=>m.length)) for(const m of mont) if(m.length&&P.length<N) P.push(m.pop());
+      X={P:mez(P),i:0,D,t0:Date.now(),fin:Date.now()+P.length*60000,seguro:false};examen()};
+  }
+  function examen(){
+    const b=abrir('Simulacro de examen','<div class="rp-t"><span class="rp-k" id="rp-k" role="timer"></span><div class="rp-s" id="rp-s"></div></div><div id="rp-p"></div>');
+    let aviso=0;
+    alSalir=()=>{if(Date.now()-aviso<5000){clearInterval(reloj);X=null;return true}aviso=Date.now();const x=caja.querySelector('.rp-x');x.textContent='¿Salir sin terminar?';setTimeout(()=>{if(x.isConnected)x.textContent='Cerrar ✕'},5000);return false};
+    const k=b.querySelector('#rp-k'),tic=()=>{const s=Math.max(0,Math.round((X.fin-Date.now())/1000));k.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');k.classList.toggle('poco',s<=60);if(!s)corregir(true)};
+    clearInterval(reloj);reloj=setInterval(tic,500);tic();pregunta();
+  }
+  function pregunta(foco){
+    const b=caja.querySelector('#rp-p'),n=X.P.length,p=X.P[X.i],faltan=X.P.filter(z=>z.sel===null).length;
+    caja.querySelector('#rp-s').innerHTML=X.P.map((z,i)=>`<button type="button" class="${i===X.i?'aq':''} ${z.sel!==null?'si':''}" aria-label="Pregunta ${i+1}${z.sel!==null?', respondida':''}" ${i===X.i?'aria-current="true"':''}>${i+1}</button>`).join('');
+    caja.querySelectorAll('#rp-s button').forEach((e,i)=>e.onclick=()=>{X.i=i;X.seguro=false;pregunta()});
+    b.innerHTML=`<span class="mono">Pregunta ${X.i+1} de ${n}</span><p class="rp-q">${p.q.q}</p><div class="rp-o">${p.ord.map(o=>`<button type="button" data-o="${o}" class="${p.sel===o?'sel':''}" aria-pressed="${p.sel===o}">${p.q.o[o]}</button>`).join('')}</div>
+      <div class="rp-a"><button type="button" class="go w" data-a="-1" ${X.i?'':'disabled'}>← Anterior</button>${X.i<n-1?'<button type="button" class="go" data-a="1">Siguiente →</button>':''}<button type="button" class="go ${X.i<n-1&&faltan?'w':'k'}" id="rp-e">${X.seguro?`Faltan ${faltan}: entregar igualmente`:'Entregar'}</button></div>`;
+    b.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{p.sel=+e.dataset.o;X.seguro=false;pregunta('[data-o="'+p.sel+'"]')});
+    b.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{X.i+=+e.dataset.a;X.seguro=false;pregunta('[data-a="'+e.dataset.a+'"]')});
+    b.querySelector('#rp-e').onclick=()=>{if(faltan&&!X.seguro){X.seguro=true;pregunta('#rp-e')}else corregir(false)};
+    const f=foco&&b.querySelector(foco);if(f&&!f.disabled)f.focus();
+  }
+  function corregir(tiempo){
+    clearInterval(reloj);alSalir=null;
+    const {P,D,t0}=X,ok=P.filter(p=>p.sel===p.q.a).length,nota=Math.round(ok/P.length*100)/10,seg=Math.min(P.length*60,Math.round((Date.now()-t0)/1000));
+    guarda('pjp-simulacros',[...lee('pjp-simulacros',[]),{f:new Date().toISOString().slice(0,10),nota,n:P.length,uts:D.map(d=>d.id)}].slice(-20));
+    const G=D.map(d=>{const l=P.filter(p=>p.d===d);return {d,n:l.length,ok:l.filter(p=>p.sel===p.q.a).length}}).filter(g=>g.n).sort((a,b)=>a.ok/a.n-b.ok/b.n);
+    const F=P.filter(p=>p.sel!==p.q.a),flojas=G.filter(g=>g.ok/g.n<.7);
+    const b=abrir('Resultado del simulacro',`${tiempo?'<p class="mono">Se ha acabado el tiempo</p>':''}<div class="rp-nota"><span class="big">${coma(nota)}</span><div><b>${ok} de ${P.length} aciertos</b><br>Tiempo: ${Math.floor(seg/60)} min ${seg%60} s</div></div>
+      <h3>Por unidades</h3><p>${flojas.length?'Empieza por repasar '+flojas.slice(0,3).map(g=>'la UT'+g.d.id.slice(2)).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Vas bien en todas las unidades.'}</p>
+      <div class="rp-g">${G.map(g=>`<div><b>UT${g.d.id.slice(2)} · ${NOM[g.d.id]}</b><span class="rp-bar" aria-hidden="true"><i style="width:${g.ok/g.n*100}%"></i></span><span class="mono">${g.ok} de ${g.n}</span><button type="button" class="chip" data-r="${g.d.id}">Repasar lo esencial</button></div>`).join('')}</div>
+      ${F.length?`<h3>Lo que has fallado</h3><div class="qz">${F.map(p=>`<p>${p.q.q} <span class="mono">UT${p.d.id.slice(2)}</span></p>${por(p.q,p.w,p.sel)}`).join('')}</div>`:'<h3>Pleno</h3><p>No has fallado ninguna.</p>'}
+      <p class="rp-go"><button type="button" class="go" id="rp-otro">Otro simulacro</button></p>`);
+    X=null;
+    b.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>ir(e.dataset.r,'esencial',0));
+    b.querySelector('#rp-otro').onclick=simulacro;caja.querySelector('.rp-x').focus();
+    if(typeof alCambiarProgreso==='function')alCambiarProgreso();
+  }
+  /* por qué falla lo que se marcó y por qué es la correcta (también lo usa el quiz de cada unidad) */
+  function por(q,w,sel){
+    const t=k=>w&&w[1]?w[1][k]:'';
+    return (sel===q.a?'':`<div class="why ko"><b>${sel===null?'Sin responder':'No es «'+q.o[sel].replace(/\.$/,'')+'»'}.</b> ${sel===null?'':t(sel)}</div>`)+`<div class="why ok"><b>${q.o[q.a].replace(/\.$/,'')}.</b> ${t(q.a)}</div>`;
+  }
+  return {buscador,simulacro,por,coma,cargar};
+})();
+
+
 /* Llavero generado por tools/publicar.py: claves de las unidades abiertas, cifradas con la contraseña */
-const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "yO2xrvw8Zd4fEWTV", "ct": "mF6kcqgYkC4bAhiEv+Ix8k1H6iJXng=="}, "units": {"ut1": {"iv": "Bg+PHlc2u1z4cJMv", "ct": "CZQyJiNsCEZTyydRp0LNkWYOygmfytvArYwusYABmUwvpM1Hyp/6061VsArRLWub"}, "ut2": {"iv": "pJ60vl0nzj7eTCY1", "ct": "rkljjZeyOya3j52tMyoJQFIL/ZU/Iqm9YRlS2CcqarOAGy87Bf3auwEj/2IIATHP"}, "ut3": {"iv": "pG0WG5j9E+BCi3yB", "ct": "FnN1cFcgAFuINY3afsj7mULafxrRT0/aA0rQbgoJS/EfJTi/HdZZD/WxyEl9OcKw"}, "ut4": {"iv": "/cVEQJ8oT8Wiqfvr", "ct": "/FbAyENoI3SUp1rgs475SfTIozK/okTT3xjZhS7Xp7ATK5YwWU+RNxnZWCA6pA3G"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "LlR6K16qDzaxbSw7", "ct": "v9XP63aMaE6nOFiBlZlz5QfAvbW09w=="}, "units": {"ut1": {"iv": "OJH1I0tdHzeOvDs2", "ct": "I65wf2lJ8mmXg25rklZmxb1kpepj1j8wXWLqnLX88rzO+HQbXNk9M0d/K+kV/oX4"}, "ut2": {"iv": "kDiSCAeKYZovTlFR", "ct": "ZinqCNb6kKXjtFIL0Ai8e+fHHYUGqWR+MqXK5VA8w7A1W12ZCtEipt7xrIfRCB1/"}, "ut3": {"iv": "uDrTT4SujJNlH/oa", "ct": "bAqJ965aapnAt8aDU+qqTzfYactHkl9LLlPK54BoQBjgk+loSdL2RoJM0Q8u/Yzb"}, "ut4": {"iv": "4YEmUOPTmviQxuBp", "ct": "oZEdIF5SYfWms9myOFgWxDPr3vCUHGkjn9yS+PUzeh+kGKq8/GKNi/UmGOkZ3L3K"}, "ut5": {"iv": "oVbFiBv9V3kM4xch", "ct": "29RlN8KvZJpLHARByNfT/r4zkcWncq1wr0dKvFRc6mKmmeK/Vvm6K31Pq4Ip0886"}, "ut6": {"iv": "lxQqNAcQk9tLpcI+", "ct": "PSKWfpD75iyKY0Dccn7DKowUiOX8ugBQcqB17BkLkzMGjXM8ZrEUwzBpW3GTyD+n"}, "ut7": {"iv": "R6hc/ep4aYsy7+m7", "ct": "2RnzOr5uhRobTULtiAwalkbsYlUy0fji6EV5XrSlvf/jmNhbmvb71+NygRMH3ulo"}}}};
+const KEYRING = {"salt": "1jMTvYJ3KsOw/taV523/WQ==", "iter": 310000, "check": {"iv": "W5wFEcKUBr9rwpsD", "ct": "aHzhphsbBYLjJ2J3+DBpdj/GACMbmg=="}, "units": {"ut1": {"iv": "JvfcOtyPZk/SgSgD", "ct": "w8b+ZvRLTEkCQm/odHnVAYlgN4gATY68aeppsRhr1lgNfIiycnHSZDPv5Rr5kuQ6"}, "ut2": {"iv": "lSTmEOry6eiq2A35", "ct": "EEdkfD3kDroXDs/2tPl/jsPx8GANLxMuC4p4hM7/ds41i2fioHo8XRFr4rS46Ofb"}, "ut3": {"iv": "+GPNkXAtx37pIVHs", "ct": "Y9bgEcTBFTNkGxr3R0Rdyw2roryq0cdxAyvVm7ywQwr50buOLRT8s6vXdrj0rFzS"}, "ut4": {"iv": "QaiGj12SCWrYtPgU", "ct": "6lRVpaFYd4fNZW5n3KLDgCHJ6C6iBlwyBXDfULfib9I7vkXoCfHRtbkSvyeJ32or"}}, "profe": {"salt": "p3HXBVB4vmuRQFStGDdeYQ==", "check": {"iv": "M85zFIeQSwAjwSw/", "ct": "IzVUc/0vyfxM+WrH3FVZy8FNA9NWRw=="}, "units": {"ut1": {"iv": "D+2pOl1qAO7f3Cmj", "ct": "o+O+5+tkYXXkSWnabjDPSCBYbmQFiQj4Y/PTebwbNAkoxyqNbrpNB9xh/SPMZbrC"}, "ut2": {"iv": "zIjCWC+vMUVP1OTg", "ct": "JZsMdNOXUHnLOm89Z2pHkmG2XFyXBWLNP2ivXRrpvOGWiRCbu9rp56aEFhnACFkZ"}, "ut3": {"iv": "3U2YrM7Xfar2ohH/", "ct": "n2IdCVEoEvDJwRKmeK4CEA6rJeIzqbWB7dmjWMp1lFTjrmRFMXHj01NdHix4Wv+N"}, "ut4": {"iv": "mMkV/dicDQBqTEMs", "ct": "OTGirKc1+KfOwP7CfhVdyE3yP7vpz5toxcSBOgkQpk0IFdpIyZoW84obnnXA0XRP"}, "ut5": {"iv": "O3WJTja0ob+0kjjQ", "ct": "RR7Slw0og1TEdLZ5uwDHaDKNU1sd72nJK2uSPJTCK17b90EqKbAA5mYf/VkTn+eB"}, "ut6": {"iv": "YaLCppsjzskMh6jH", "ct": "dBH6dkWix43vQXAQ2d4TGRUnCaciBXM64b0EI2yaZv3osiu0Sd1NK3cefrisuz20"}, "ut7": {"iv": "CEIoYP5AWHKgUdoX", "ct": "ogJnOrp361aMoe6H6qpWycGG0x3YSF4wD1yCMoa4p7Z55p/lP0cl2qAxa79hbP8U"}}}};
 const LOCAL = KEYRING === 'LOCAL';   /* solo en la vista previa en local */
 
 const UNITS = [
-  {id:'ut1', n:'01', t:'El sistema comercial y el entorno', d:'Variables controlables · PESTEL · 5 fuerzas de Porter · El mercado · Instituciones', c:'#ffb37f', k:'#0d0d0d'},
-  {id:'ut2', n:'02', t:'Sistema de información de marketing', d:'El SIM y sus subsistemas · Idoneidad · Datos, fuentes y herramientas · Del dato al conocimiento útil', c:'#8fa2ff', k:'#0d0d0d'},
-  {id:'ut3', n:'03', t:'El plan de investigación comercial', d:'Problema y propósito · Objetivos e hipótesis · Enfoques · Fuentes · El plan y su presupuesto · Ética', c:'#ffe98a', k:'#0d0d0d'},
-  {id:'ut4', n:'04', t:'Información secundaria', d:'Fuentes internas y externas · Buscadores y operadores · Tratamiento y análisis', c:'#7fdcb3', k:'#0d0d0d'},
-  {id:'ut5', n:'05', t:'Información primaria', d:'Clasificar las técnicas · Observación · Técnicas cualitativas · Encuestas, paneles y audiencias · Cuestionario · Experimentación', c:'#ffa6d4', k:'#0d0d0d'},
-  {id:'ut6', n:'06', t:'El muestreo', d:'Población y muestra · Tipos de muestreo · Tamaño de la muestra · Tabla normal', c:'#f07b84', k:'#0d0d0d'},
-  {id:'ut7', n:'07', t:'Estadística II', d:'Estimación por intervalos · Media, moda y mediana · Varianza y coeficiente de variación · Covarianza y Pearson · Recta de regresión y R²', c:'#c99ae0', k:'#0d0d0d'},
-  {id:'ut8', n:'08', t:'Bases de datos', d:'Diseño y gestión de bases de datos comerciales · CRM · Segmentación', c:'#b88f6e', k:'#0d0d0d'}
+  {id:'ut1', b:5, n:'01', t:'El sistema comercial y el entorno', d:'Variables controlables · PESTEL · 5 fuerzas de Porter · El mercado · Instituciones', c:'#ffb37f', k:'#0d0d0d'},
+  {id:'ut2', b:6, n:'02', t:'Sistema de información de marketing', d:'El SIM y sus subsistemas · Idoneidad · Datos, fuentes y herramientas · Del dato al conocimiento útil', c:'#8fa2ff', k:'#0d0d0d'},
+  {id:'ut3', b:7, n:'03', t:'El plan de investigación comercial', d:'Problema y propósito · Objetivos e hipótesis · Enfoques · Fuentes · El plan y su presupuesto · Ética', c:'#ffe98a', k:'#0d0d0d'},
+  {id:'ut4', b:5, n:'04', t:'Información secundaria', d:'Fuentes internas y externas · Buscadores y operadores · Tratamiento y análisis', c:'#7fdcb3', k:'#0d0d0d'},
+  {id:'ut5', b:6, n:'05', t:'Información primaria', d:'Clasificar las técnicas · Observación · Técnicas cualitativas · Encuestas, paneles y audiencias · Cuestionario · Experimentación', c:'#ffa6d4', k:'#0d0d0d'},
+  {id:'ut6', b:5, n:'06', t:'El muestreo', d:'Población y muestra · Tipos de muestreo · Tamaño de la muestra · Tabla normal', c:'#f07b84', k:'#0d0d0d'},
+  {id:'ut7', b:5, n:'07', t:'Estadística II', d:'Estimación por intervalos · Media, moda y mediana · Varianza y coeficiente de variación · Covarianza y Pearson · Recta de regresión y R²', c:'#c99ae0', k:'#0d0d0d'},
+  {id:'ut8', b:0, n:'08', t:'Bases de datos', d:'Diseño y gestión de bases de datos comerciales · CRM · Segmentación', c:'#b88f6e', k:'#0d0d0d'}
 ];
 const ALL = UNITS.map(u=>u.id);
 let OPEN = LOCAL ? ['ut1','ut2'] : KEYRING ? Object.keys(KEYRING.units) : [];
@@ -532,6 +770,26 @@ $('login-form').addEventListener('submit',async e=>{
 });
 $('logout').onclick=()=>{ ss.clear(); $('app').style.display='none'; $('login').style.display='flex'; $('pwd').value=''; scrollTo(0,0); placeNotes(); };
 
+/* progreso: lo guarda cada unidad en este dispositivo (insignias, mejor nota del quiz y última pestaña) */
+const guardado=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))??d; }catch(e){ return d; } };
+function progreso(u){
+  const g=Object.keys(guardado(u.id+'-badges',{})||{}).length, q=guardado(u.id+'-quiz',null);
+  return [g?`${g} de ${u.b} insignias`:'', q?`quiz ${REPASO.coma(q.mejor)}`:''].filter(Boolean).join(' · ');
+}
+const deProgreso=()=>{ try{ return Object.keys(localStorage).filter(k=>/^ut\d-/.test(k)||k==='pjp-ultimo'||k==='pjp-simulacros'); }catch(e){ return []; } };
+function pintaSeguir(){
+  const l=guardado('pjp-ultimo',null), u=l&&UNITS.find(x=>x.id===l.ut), box=$('seguir');
+  box.innerHTML=(u&&ss.get('pjp:'+u.id)?`<button type="button" class="chip" id="b-seguir">Seguir en la UT${u.id.slice(2)} · ${l.n} →</button>`:'')+(deProgreso().length?'<button type="button" class="borrar mono" id="b-borrar">Borrar mi progreso</button>':'');
+  const s=$('b-seguir'), b=$('b-borrar');
+  if(s) s.onclick=()=>{ location.href=u.id+'.html#'+l.tab+':0'; };
+  if(b) b.onclick=()=>{ if(!b.dataset.ok){ b.dataset.ok='1'; b.textContent='¿Seguro? Pulsa otra vez para borrarlo'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.ok; b.textContent='Borrar mi progreso'; } },5000); return; }
+    deProgreso().forEach(k=>localStorage.removeItem(k)); renderUnits(); toast('Progreso borrado en este dispositivo.'); };
+}
+function alCambiarProgreso(){ pintaSeguir(); }
+$('b-buscar').onclick=()=>REPASO.buscador();
+$('b-simu').onclick=()=>REPASO.simulacro();
+addEventListener('pageshow',e=>{ if(e.persisted&&ss.get('pjp:auth')) renderUnits(); });
+
 function renderUnits(){
   const profe=isProfe();
   $('profe-bar').style.display=profe?'block':'none';
@@ -541,7 +799,8 @@ function renderUnits(){
     return `<button class="unit ${open?'open':'locked'}" data-id="${u.id}" style="--c:${u.c};--t:${u.k}">
       <span class="n">${u.n}</span>${open?'<span class="arrow">↗</span>':''}
       <b>${u.t}</b><small>${u.d}</small>
-      <span class="st mono">${hidden?'Oculta a alumnos':open?'Disponible':'Próximamente'}</span></button>`; }).join('');
+      <span class="st mono">${open?((hidden?'Oculta a alumnos':'')+(hidden&&progreso(u)?' · ':'')+progreso(u))||'Disponible':'Próximamente'}</span></button>`; }).join('');
+  pintaSeguir();
   document.querySelectorAll('.unit').forEach(el=>el.onclick=()=>{
     if(el.classList.contains('open')) location.href=el.dataset.id+'.html';
     else { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast('Esta unidad se abrirá cuando la trabajemos en clase.'); } });
